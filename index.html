@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-Month Python Roadmap | Connect Shiksha</title>
+    <style>
+        :root { --main: #0f172a; --accent: #2563eb; --bg: #f8fafc; --text: #334155; --border: #cbd5e1; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 16px; color: var(--text); margin: 0; padding: 20px; background: #fff; }
+        .wrapper { max-width: 1100px; margin: 0 auto; }
+        
+        .header { text-align: center; border-bottom: 3px solid var(--accent); padding-bottom: 25px; margin-bottom: 30px; }
+        h1 { color: var(--main); margin: 0 0 10px 0; font-size: 32px; font-weight: 800; letter-spacing: -0.5px; text-transform: uppercase; }
+        p.tagline { margin: 0; color: #64748b; font-size: 17px; font-weight: 500; }
+        .duration-badge { margin-top: 15px; display: inline-block; background: #eff6ff; color: #1e40af; padding: 8px 18px; border-radius: 20px; font-weight: 700; border: 1px solid #bfdbfe; font-size: 16px; }
+        
+        .section-header { 
+            background: var(--main); color: #fff; padding: 12px 18px; font-size: 18px; font-weight: 600; 
+            margin: 30px 0 20px 0; border-radius: 6px; display: flex; align-items: center; gap: 10px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        
+        /* Demos - 1 column layout */
+        .demo-grid { display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px; }
+        
+        /* Sessions - 2 column layout */
+        .session-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        .card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .card-header { background: #f1f5f9; padding: 12px 15px; font-weight: 700; color: var(--main); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .topic-name { font-size: 17px; }
+        .card-header .badge { background: var(--accent); color: white; padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+        .card-header .demo-badge { background: #f59e0b; }
+        
+        .card-body { padding: 18px; display: flex; flex-direction: column; gap: 15px; }
+        
+        .block { margin-bottom: 5px; }
+        .block-title { font-weight: 700; color: var(--accent); font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;}
+        .block-text { font-size: 15px; line-height: 1.6; color: #1e293b; }
+        
+        .task-list { padding-left: 20px; margin: 0; }
+        .task-list li { margin-bottom: 6px; }
+        
+        .home-work-block .block-title { color: #16a34a; }
+        
+        .controls { text-align: right; margin-bottom: 20px; }
+        button { background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 15px; }
+        
+        @media print {
+            body { padding: 0; background: #fff; font-size: 13px; }
+            .wrapper { max-width: 100%; margin: 0; }
+            .controls { display: none; }
+            .section-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: var(--main) !important; color: white !important; page-break-after: avoid; margin: 20px 0 10px 0; padding: 8px 12px; font-size: 16px; }
+            .card-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #f1f5f9 !important; padding: 8px 10px; }
+            .card { page-break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
+            .session-grid { gap: 10px; }
+            .demo-grid { gap: 10px; margin-bottom: 20px; }
+            .card-body { padding: 10px; gap: 8px; }
+            .block-title { font-size: 13px; margin-bottom: 4px; }
+            .block-text { font-size: 12px; line-height: 1.3; }
+            .brand-header { padding-bottom: 10px; margin-bottom: 15px; }
+        }
+        @media (max-width: 768px) {
+            .session-grid { grid-template-columns: 1fr; }
+        }
+        
+        .brand-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 25px;
+        }
+        .brand-left { display: flex; align-items: center; gap: 15px; }
+        .logo { max-width: 120px; max-height: 70px; object-fit: contain; }
+        .brand-text { display: flex; flex-direction: column; }
+        .brand-name { font-size: 24px; font-weight: 800; color: var(--main); text-transform: uppercase; letter-spacing: 0.5px; }
+        .brand-sub { font-size: 14.5px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px;}
+        .brand-right { text-align: right; color: #334155; font-size: 14px; line-height: 1.6; font-weight: 600; }
+        
+        @media (max-width: 768px) {
+            .brand-header { flex-direction: column; gap: 15px; text-align: center; }
+            .brand-left { flex-direction: column; text-align: center; }
+            .brand-right { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="controls">
+        <button onclick="window.print()">🖨️ Export PDF (Print)</button>
+    </div>
+    
+    <div class="brand-header">
+        <div class="brand-left">
+            <img src="Connect Shiksha Logo.png" alt="Connect Shiksha Logo" class="logo">
+            <div class="brand-text">
+                <div class="brand-name">Connect Shiksha</div>
+                <div class="brand-sub">Coding Classes Balaghat</div>
+            </div>
+        </div>
+        <div class="brand-right" style="display: flex; align-items: center; gap: 15px; text-align: right; justify-content: flex-end;">
+            <div>
+                <div class="contact-line">📞 7748893097 | 9131782103</div>
+                <div class="contact-line">📍 In Front of Shindhu Bhawan, Gondia Road, Balaghat</div>
+                <div class="contact-line" style="color: var(--accent); font-weight: 800; font-size: 12px; margin-top: 5px; text-transform: uppercase;">Scan QR to Inquiry / Join ➔</div>
+            </div>
+            <img src="qr-code.png" alt="Scan to Join" style="width: 70px; height: 70px; border-radius: 8px; border: 2px solid var(--accent); padding: 2px;">
+        </div>
+    </div>
+
+    <div class="header">
+        <h1>Python Masterclass Syllabus</h1>
+        <p class="tagline">A perfectly balanced and practical roadmap designed for both School and College Students.</p>
+        <div class="duration-badge">⏱️ Total Course Duration: 2 Months </div>
+    </div>
+
+    <div class="section-header">🚀 Part 1: The 3-Day Demo Sprint-Fundamentals</div>
+    <div class="demo-grid" id="demo-grid"></div>
+
+    <div class="section-header">📘 Part 2: Main Course Topics</div>
+    <div class="session-grid" id="session-grid"></div>
+</div>
+
+<script>
+    const demos = [
+        { 
+            id: "Demo Day 1", 
+            topic: "Introduction to Python & First Steps", 
+            concepts: [
+                "What is Python?",
+                "Compiler vs Interpreter",
+                "Installation & Setup",
+                "VS Code Configuration",
+                "Hello World Program"
+            ],
+            tasks: [
+                "Setup your coding environment (VS Code).",
+                "Write your very first Python script to print a 'Hello World' message."
+            ],
+            homeworks: [
+                "Install Python on your home PC or Laptop.",
+                "Write a short script to print your Name, Dream Tech Job, and City, then show it to the class."
+            ]
+        },
+        { 
+            id: "Demo Day 2", 
+            topic: "Data & Variables: The Brain of Programming", 
+            concepts: [
+                "Concept of Variables",
+                "Variable Naming Rules",
+                "Strings",
+                "Integers and Floats",
+                "Booleans",
+                "type() Function"
+            ],
+            tasks: [
+                "Create variables to store your favorite superhero's profile (Name, Power Level, Is_Avenger).",
+                "Use the type() function to expose what kind of data the superhero profile is actually holding."
+            ],
+            homeworks: [
+                "Create a 'Game Character Profile' using 5 different variables and print them formatted.",
+                "Try to combine (add) a String and an Integer and see what error Python throws (Self-discovery!)."
+            ]
+        },
+        { 
+            id: "Demo Day 3", 
+            topic: "Interactive Python: Talking to the User", 
+            concepts: [
+                "input() Function",
+                "Typecasting (str to int)",
+                "String Concatenation",
+                "F-Strings Introduction"
+            ],
+            tasks: [
+                "Write a script that asks for a user's name and city, and prints a friendly greeting.",
+                "Write a script that asks for a movie name and rating, and replies 'I also love [Movie Name]!'"
+            ],
+            homeworks: [
+                "Build a mini 'ID Card Generator' that takes user details via input() and prints them.",
+                "Ask a user for their 3 favorite hobbies and print them in a single sentence."
+            ]
+        }
+    ];
+
+    const sessions = [
+        { 
+            topic: "Python Operators (Math & Logic)", 
+            concepts: [
+                "Arithmetic Operators (+, -, *, /)",
+                "Assignment Operators (=, +=, -=)",
+                "Comparison Operators (>, <, ==)",
+                "Logical Operators (and, or, not)"
+            ],
+            tasks: [
+                "Build a program that asks for your birth year and instantly calculates your exact age.",
+                "Write a script to check if 2 passwords entered by the user are an exact match (==)."
+            ],
+            homeworks: [
+                "Build a 'Bill Splitter App' that takes the total bill and number of friends to calculate splits.",
+                "Create a mini 'Percentage Calculator' for 3 subjects using basic math operators."
+            ]
+        },
+        { 
+            topic: "String Manipulation (Text Processing)", 
+            concepts: [
+                "String Basics",
+                "String Indexing",
+                "String Slicing",
+                "String Methods (upper, lower, strip)",
+                "F-strings Formatting"
+            ],
+            tasks: [
+                "Take a messy string ' pYtHoN ' and clean it using strip(), lower(), and title().",
+                "Extract the first and last name from a full name string using string slicing."
+            ],
+            homeworks: [
+                "Ask the user for a sentence and replace all spaces with dashes (-).",
+                "Write a script to take an email ID and extract just the username part (before @)."
+            ]
+        },
+        { 
+            topic: "Decision Making (If-Else Logic)", 
+            concepts: [
+                "Conditional Statements",
+                "if, elif, else Syntax",
+                "Comparison Operators",
+                "Logical Operators",
+                "Nested Conditions"
+            ],
+            tasks: [
+                "Write a program to check if an entered number is Even or Odd.",
+                "Create a voting eligibility checker that also checks if the user has a valid ID card."
+            ],
+            homeworks: [
+                "Make a Grading System (if marks > 90 print 'A', > 80 print 'B', etc.).",
+                "Write a script to find the largest of three numbers entered by the user."
+            ]
+        },
+        { 
+            topic: "While Loops (Continuous Iteration)", 
+            concepts: [
+                "Concept of Loops",
+                "while Loop Syntax",
+                "Infinite Loops",
+                "break Statement",
+                "continue Statement"
+            ],
+            tasks: [
+                "Build a countdown timer that prints 10 down to 1 and says 'Blastoff!'.",
+                "Create a login system that keeps asking for a password until the user types 'secret123'."
+            ],
+            homeworks: [
+                "Create a digit-sum calculator (e.g., user inputs 123, output 1+2+3 = 6).",
+                "Write a program that prints all odd numbers between 1 and 20 using a while loop."
+            ]
+        },
+        { 
+            topic: "For Loops & Range Generation", 
+            concepts: [
+                "for Loop Syntax",
+                "range() Function",
+                "Iterating over Strings",
+                "Nested Loops",
+                "Pattern Printing"
+            ],
+            tasks: [
+                "Print the multiplication table of any number provided by the user.",
+                "Print a basic square pattern using stars (*) and nested loops."
+            ],
+            homeworks: [
+                "Write a program to calculate the factorial of a given number using a for loop.",
+                "Print a Right-Angled Triangle star pattern using a for loop."
+            ]
+        },
+        { 
+            topic: "Lists (Dynamic Arrays)", 
+            concepts: [
+                "List Basics",
+                "List Mutability",
+                "List Indexing",
+                "append() and insert()",
+                "pop() and remove()"
+            ],
+            tasks: [
+                "Create an empty 'Grocery Bag' list and add 3 items dynamically using input().",
+                "Remove the second item from the list and insert a new item at the beginning."
+            ],
+            homeworks: [
+                "Create a list of 5 friends. Write a loop to print 'Happy Birthday [Friend Name]' for each.",
+                "Write a script that asks the user to enter 5 numbers and stores them in a list."
+            ]
+        },
+        { 
+            topic: "Advanced List Operations", 
+            concepts: [
+                "sort() vs sorted()",
+                "min(), max(), sum()",
+                "Reversing a List",
+                "List Comprehensions"
+            ],
+            tasks: [
+                "Sort a random list of numbers in both ascending and descending order.",
+                "Use a one-line List Comprehension to generate squares of numbers from 1 to 10."
+            ],
+            homeworks: [
+                "Take a list of numbers and write a program to find the sum without using the sum() function.",
+                "Use List Comprehension to extract only the Vowels from a sentence provided by the user."
+            ]
+        },
+        { 
+            topic: "Tuples (Immutable Sequences)", 
+            concepts: [
+                "Tuple Basics",
+                "Immutability in Tuples",
+                "Tuple Packing",
+                "Tuple Unpacking",
+                "Multiple Return Values"
+            ],
+            tasks: [
+                "Create a Tuple of coordinates (x, y, z) and unpack them into three separate variables.",
+                "Swap the values of two variables instantly in one line using Tuples."
+            ],
+            homeworks: [
+                "Create a Tuple storing the months of the year. Try to modify one month and observe the error.",
+                "Write a function that returns the Area and Perimeter of a rectangle simultaneously as a Tuple."
+            ]
+        },
+        { 
+            topic: "Dictionaries (Key-Value Maps)", 
+            concepts: [
+                "Dictionary Basics",
+                "Key-Value Pairs",
+                "get() Method",
+                "keys(), values(), items()",
+                "Updating Dictionaries"
+            ],
+            tasks: [
+                "Create a 'Student Record' dictionary (name, age, grade). Update the grade.",
+                "Use a loop to print all keys and values from the dictionary cleanly."
+            ],
+            homeworks: [
+                "Build a mini dictionary mapping 5 Country names to their Capitals.",
+                "Write a script that asks the user for a Country name and prints its Capital (handle invalid inputs)."
+            ]
+        },
+        { 
+            topic: "Sets (Unique Collections)", 
+            concepts: [
+                "Set Basics",
+                "Removing Duplicates",
+                "Union and Intersection",
+                "Set Difference",
+                "Set Methods (add, discard, pop)"
+            ],
+            tasks: [
+                "Take a messy list with duplicate numbers and instantly clean it by converting it to a Set.",
+                "Find the common hobbies between two different Sets of student hobbies."
+            ],
+            homeworks: [
+                "Create two sets of numbers. Find numbers that are in the first set but NOT in the second.",
+                "Write a program to count how many UNIQUE characters are present in a user's name."
+            ]
+        },
+        { 
+            topic: "Functions (Code Reusability)", 
+            concepts: [
+                "DRY Principle",
+                "Defining Functions (def)",
+                "Calling Functions",
+                "Function Arguments",
+                "Return Values"
+            ],
+            tasks: [
+                "Write a simple greeting function that takes a name and prints a welcome message.",
+                "Create a function 'is_even(number)' that returns True if even, False otherwise."
+            ],
+            homeworks: [
+                "Write a function 'find_area' that takes length and width to calculate the area of a rectangle.",
+                "Create a function that takes a list of numbers and returns the largest number."
+            ]
+        },
+        { 
+            topic: "Advanced Function Parameters", 
+            concepts: [
+                "Default Arguments",
+                "Keyword Arguments",
+                "Variable-length Arguments (*args)",
+                "Keyword Variable-length Arguments (**kwargs)",
+                "Local vs Global Scope"
+            ],
+            tasks: [
+                "Build a flexible 'Bill Generator' function that can add up any number of item prices using *args.",
+                "Write a function that accepts varying employee details (name, age, city) using **kwargs."
+            ],
+            homeworks: [
+                "Create a function with default arguments (e.g., country='India'). Test it.",
+                "Write a script that combines *args and **kwargs in a single function and prints them."
+            ]
+        },
+        { 
+            topic: "File Handling & Persistence", 
+            concepts: [
+                "File Modes (Read, Write, Append)",
+                "open() and close()",
+                "The 'with' Context Manager",
+                "Reading Lines",
+                "Writing Data to Files"
+            ],
+            tasks: [
+                "Write a script to create a 'notes.txt' file and save 3 lines of text into it.",
+                "Read the contents of 'notes.txt' back into the terminal and count the total words."
+            ],
+            homeworks: [
+                "Create a script that takes user feedback from the terminal and appends it to a 'feedback_log.txt' file.",
+                "Write a program to read a text file and print only the lines that start with the letter 'A'."
+            ]
+        },
+        { 
+            topic: "Error Handling (Try-Except)", 
+            concepts: [
+                "Types of Errors",
+                "try-except Blocks",
+                "finally Block",
+                "ValueError and ZeroDivisionError",
+                "Catching Exceptions"
+            ],
+            tasks: [
+                "Write a division program that catches ZeroDivisionError and tells the user not to divide by zero.",
+                "Handle ValueError when a user types letters instead of numbers in an input() prompt."
+            ],
+            homeworks: [
+                "Update your existing 'Percentage Calculator' to use try-except blocks so it doesn't crash on invalid inputs.",
+                "Write a script that tries to open a non-existent file and catches the FileNotFoundError gracefully."
+            ]
+        },
+        { 
+            topic: "Mini Project 1: CLI To-Do App", 
+            concepts: [
+                "Applying Core Concepts",
+                "List and Dictionary Management",
+                "Building a Menu Interface",
+                "File Handling & Persistence",
+                "Basic App Logic"
+            ],
+            tasks: [
+                "Build the main menu that asks the user to Add, View, Delete, or Exit.",
+                "Write individual functions for adding and viewing tasks using text files."
+            ],
+            homeworks: [
+                "Implement the 'Delete' functionality to remove a task from the list.",
+                "Test your application and use try-except to handle cases where the user types an invalid choice."
+            ]
+        },
+        { 
+            topic: "Object-Oriented Programming (Classes)", 
+            concepts: [
+                "OOP Paradigm",
+                "Classes vs Objects",
+                "__init__ Constructor",
+                "The 'self' Parameter",
+                "Class Attributes"
+            ],
+            tasks: [
+                "Design a simple 'Student' class with attributes like name and marks using __init__.",
+                "Create two Student objects and print their details using a class method."
+            ],
+            homeworks: [
+                "Implement a 'BankAccount' class that initializes with an account holder name and a starting balance.",
+                "Add a 'display_balance()' method to the BankAccount class and test it."
+            ]
+        },
+        { 
+            topic: "OOPs Inheritance & Encapsulation", 
+            concepts: [
+                "Inheritance Concept",
+                "Method Overriding",
+                "Code Reusability",
+                "Encapsulation",
+                "Public vs Private Variables"
+            ],
+            tasks: [
+                "Create a Base 'Vehicle' class and extend it to 'Car' and 'Bike' subclasses with specific features.",
+                "Make a variable private (e.g., __balance) and try to access it directly to see it fail."
+            ],
+            homeworks: [
+                "Add secure deposit() and withdraw() methods to your BankAccount class, keeping the actual balance private.",
+                "Create an 'Animal' class and a 'Dog' subclass that overrides the make_sound() method."
+            ]
+        },
+        { 
+            topic: "Modules, Libraries & PIP", 
+            concepts: [
+                "Concept of Modules",
+                "Built-in Modules (math, random, datetime)",
+                "Python Package Installer (PIP)",
+                "Installing External Packages",
+                "Importing Modules"
+            ],
+            tasks: [
+                "Build a randomized OTP (One Time Password) generator using the random module.",
+                "Calculate the square root and factorial of a number using the math module."
+            ],
+            homeworks: [
+                "Use the 'datetime' module to print the exact current date and time formatted nicely.",
+                "Write a script that picks a random student from a given list of names (Lucky Draw)."
+            ]
+        },
+        { 
+            topic: "Mini Project 2: OOP Contact Book", 
+            concepts: [
+                "Applying Classes & Objects",
+                "Data Encapsulation",
+                "Method Creation",
+                "Working with Object Lists",
+                "App State Management"
+            ],
+            tasks: [
+                "Create a 'Contact' class to hold a person's Name, Phone, and Email.",
+                "Build a 'ContactBook' class to add, search, and display all Contact objects."
+            ],
+            homeworks: [
+                "Write code to let the user search for a contact by Name.",
+                "Try saving your contacts to a simple text file so they aren't lost when the app closes."
+            ]
+        },
+        { 
+            topic: "Database Intro (SQLite3)", 
+            concepts: [
+                "Concept of Databases",
+                "SQLite3 Module",
+                "Connecting to a Database",
+                "Creating Tables",
+                "CREATE TABLE Query"
+            ],
+            tasks: [
+                "Establish a connection to a local .db file and create a structured 'Users' table.",
+                "Insert a single hardcoded user record into the database."
+            ],
+            homeworks: [
+                "Create a SQLite Database containing a 'Products' table with ID, Name, and Price columns.",
+                "Use a DB Browser tool (or code) to verify that your table was created successfully."
+            ]
+        },
+        { 
+            topic: "Database CRUD Operations", 
+            concepts: [
+                "What is CRUD?",
+                "INSERT Query (Create)",
+                "SELECT Query (Read)",
+                "UPDATE Query (Update)",
+                "DELETE Query (Delete)"
+            ],
+            tasks: [
+                "Take user input from the terminal and save it securely directly into the SQLite database.",
+                "Write a SELECT query to fetch all users and print them cleanly in the terminal."
+            ],
+            homeworks: [
+                "Write a script to Update the price of a specific product in your 'Products' database.",
+                "Write a script to Delete a product based on the ID provided by the user."
+            ]
+        },
+        
+        { 
+            topic: "Capstone Project (Planning & Setup)", 
+            concepts: [
+                "System Design",
+                "Requirements Gathering",
+                "CLI Menu Design",
+                "Database Schema Design",
+                "Project Folder Setup"
+            ],
+            tasks: [
+                "Finalize the architecture diagram and database tables for a 'Library Management' or 'Quiz' App.",
+                "Set up the project files and build the main endless Menu loop (User Interface)."
+            ],
+            homeworks: [
+                "Create all the required empty SQLite tables for your Capstone Project.",
+                "Write dummy functions (with pass) for all the features you plan to build."
+            ]
+        },
+        { 
+            topic: "Capstone Project (Execution & Review)", 
+            concepts: [
+                "Connecting DB Functions",
+                "Edge-case Testing",
+                "Code Refactoring",
+                "Adding Comments",
+                "Project Demonstration"
+            ],
+            tasks: [
+                "Connect the Menu choices to actual CRUD database functions.",
+                "Test the program with intentionally wrong inputs to ensure it doesn't crash."
+            ],
+            homeworks: [
+                "Complete your project and add comments to explain complex code blocks.",
+                "Prepare a 2-minute demonstration of your working project for the class!"
+            ]
+        },
+        { 
+            topic: "AI Tools for Developers (ChatGPT/Copilot)", 
+            concepts: [
+                "AI in Modern Coding",
+                "Prompt Engineering Basics",
+                "Using AI for Debugging Errors",
+                "AI Code Generation Tips",
+                "Ethical Use of AI"
+            ],
+            tasks: [
+                "Write a buggy Python code and use ChatGPT to find and fix the error.",
+                "Ask an AI to explain 'List Comprehensions' in simple terms like a 10-year-old."
+            ],
+            homeworks: [
+                "Use an AI tool to generate a Python script that plays 'Rock Paper Scissors'.",
+                "Ask AI to generate 5 interview questions for a Junior Python Developer role."
+            ]
+        },
+        { 
+            topic: "Version Control (Git & GitHub)", 
+            concepts: [
+                "What is Git?",
+                "Git vs GitHub",
+                "Git Configuration",
+                "Basic Commands (init, add, commit, push)",
+                "Cloning Repositories"
+            ],
+            tasks: [
+                "Initialize a local Git repository for your project and make your first commit.",
+                "Create a GitHub account and push your local repository to the internet."
+            ],
+            homeworks: [
+                "Create a README.md file for your project and push the update to GitHub.",
+                "Clone a sample open-source repository from GitHub to your local machine."
+            ]
+        },
+        { 
+            topic: "Resume Building & Interview Guide", 
+            concepts: [
+                "Tech Resume Best Practices",
+                "Highlighting Projects on Resume",
+                "LinkedIn & GitHub Profile Optimization",
+                "Common Python Interview Questions",
+                "Mock Technical Interview Tips"
+            ],
+            tasks: [
+                "Draft the 'Projects' and 'Skills' sections of your professional resume.",
+                "Conduct a 5-minute mock interview with your bench partner."
+            ],
+            homeworks: [
+                "Update your LinkedIn profile with your new Python Developer title and Capstone project.",
+                "Complete a list of 10 common Python theoretical interview questions."
+            ]
+        }
+    ];
+
+    const generateCard = (data, isDemo = false) => {
+        const conceptsHTML = data.concepts.map((c, i) => `<li>${c}</li>`).join('');
+        const tasksHTML = data.tasks.map((t, i) => `<li>${t}</li>`).join('');
+        const hwHTML = data.homeworks.map((t, i) => `<li>${t}</li>`).join('');
+
+        return `
+            <div class="card">
+                <div class="card-header">
+                    <span class="topic-name">${data.topic}</span>
+                    ${isDemo ? `<span class="badge demo-badge">${data.id}</span>` : ''}
+                </div>
+                <div class="card-body">
+                    <div class="block">
+                        <div class="block-title">📌 Topics</div>
+                        <ul class="task-list block-text">${conceptsHTML}</ul>
+                    </div>
+                    <div class="block">
+                        <div class="block-title">💻 Task</div>
+                        <ul class="task-list block-text">${tasksHTML}</ul>
+                    </div>
+                    <div class="block home-work-block">
+                        <div class="block-title">🏠 Home Work</div>
+                        <ul class="task-list block-text">${hwHTML}</ul>
+                    </div>
+                </div>
+            </div>
+        `;
+    };
+
+    document.getElementById('demo-grid').innerHTML = demos.map(d => generateCard(d, true)).join('');
+    document.getElementById('session-grid').innerHTML = sessions.map(s => generateCard(s, false)).join('');
+</script>
+
+</body>
+</html>
